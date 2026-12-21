@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      # Started by hand: move to the newest versions, and keep them only if the build passes.
+      - if: github.event_name == 'workflow_dispatch'
+        run: sh gradlew update
+      - run: sh gradlew testDebugUnitTest assembleRelease
+      - if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gradle gradlew gradlew.bat
+          git diff --cached --quiet || { git commit -m "Update versions" && git push; }

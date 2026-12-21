@@ -1,0 +1,17 @@
+# `./gradlew update` rewrites every version here to the newest stable release.
+[versions]
+compileSdk = "37.2"
+agp = "9.5.3"
+kotlin = "2.5.0"
+libxposed = "102.0.0"
+dexkit = "2.3.1"
+junit = "4.13.2"
+
+[libraries]
+kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+libxposed-api = { module = "io.github.libxposed:api", version.ref = "libxposed" }
+dexkit = { module = "org.luckypray:dexkit", version.ref = "dexkit" }
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

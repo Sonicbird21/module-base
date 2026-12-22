@@ -26,6 +26,7 @@ android {
 
     buildFeatures {
         resValues = true
+        buildConfig = true // The module version for the log.
     }
 
     buildTypes {

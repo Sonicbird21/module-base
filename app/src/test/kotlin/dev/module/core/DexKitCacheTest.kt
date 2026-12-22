@@ -25,11 +25,22 @@ class DexKitCacheTest {
         assertEquals(listOf("La;", "Lb;"), same.getStringList("list", null))
         assertEquals(emptyList<String>(), same.getStringList("empty", null))
         assertEquals(setOf("method", "list", "empty"), same.getAllKeys().toSet())
-        assertEquals(listOf("results"), file.parentFile!!.list()!!.toList())
+        assertEquals(setOf("results", "results.lock"), file.parentFile!!.list()!!.toSet())
 
         val updated = DexKitCache(file, "v2")
         assertNull(updated.getString("method", null))
         same.clearAll()
         assertEquals(emptySet<String>(), same.getAllKeys().toSet())
+    }
+
+    @Test
+    fun keepsResultsOfOtherProcesses() {
+        val file = File(folder.root, "results")
+        val first = DexKitCache(file, "v1")
+        val second = DexKitCache(file, "v1")
+        first.putString("a", "1")
+        second.putString("b", "2")
+
+        assertEquals(setOf("a", "b"), DexKitCache(file, "v1").getAllKeys().toSet())
     }
 }

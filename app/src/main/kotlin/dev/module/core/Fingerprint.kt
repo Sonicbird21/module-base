@@ -108,7 +108,7 @@ private fun PatchContext.findConstructors(rules: MethodMatcher.() -> Unit): List
 private fun PatchContext.findFields(rules: FieldMatcher.() -> Unit): List<DexField> =
     dexkit.getFieldsOrEmpty { matcher(rules) }
 
-private val KProperty<*>.cacheKey: String
+internal val KProperty<*>.cacheKey: String
     get() = with(this as CallableReference) { "${(owner as ClassBasedDeclarationContainer).jClass.name}.$name.$signature" }
 
 internal fun <T> List<T>.atLeastOneMatch(name: String): List<T> =

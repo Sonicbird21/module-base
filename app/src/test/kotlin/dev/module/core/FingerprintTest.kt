@@ -4,8 +4,21 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.reflect.KProperty
+
+private object CacheKey {
+    operator fun getValue(thisRef: Any?, property: KProperty<*>): String = property.cacheKey
+}
+
+private val sample by CacheKey
 
 class FingerprintTest {
+    /** The key relies on Kotlin internals, so a Kotlin update could break it. */
+    @Test
+    fun cacheKeyNamesTheProperty() {
+        assertEquals("dev.module.core.FingerprintTestKt.sample.getSample()Ljava/lang/String;", sample)
+    }
+
     @Test
     fun acceptsExactlyOneMatch() {
         assertEquals("La;", listOf("La;").onlyMatch("player"))

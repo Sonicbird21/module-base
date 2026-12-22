@@ -1,3 +1,4 @@
+import java.io.FileNotFoundException
 import java.net.URI
 
 buildscript {
@@ -21,8 +22,12 @@ tasks.register("update") {
     val catalog = file("gradle/libs.versions.toml")
 
     doLast {
+        // Only "no such page" means "not in this repository". Network errors stop the update.
+        fun download(url: String): String? =
+            try { URI(url).toURL().readText() } catch (_: FileNotFoundException) { null }
+
         fun newest(url: String, version: Regex): String? =
-            runCatching { URI(url).toURL().readText() }.getOrNull()
+            download(url)
                 ?.let { text -> version.findAll(text).map { it.groupValues[1] } }
 
                 ?.maxWithOrNull { a, b ->
